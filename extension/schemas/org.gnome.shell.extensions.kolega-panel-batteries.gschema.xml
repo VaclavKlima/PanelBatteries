@@ -1,0 +1,13 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.kolega-panel-batteries"
+          path="/org/gnome/shell/extensions/kolega-panel-batteries/">
+    <key name="low-battery-alerts" type="b">
+      <default>true</default>
+      <summary>Upozornit při poklesu na 20 %</summary>
+    </key>
+    <key name="hidden-devices" type="as">
+      <default>[]</default>
+      <summary>Zařízení skrytá z panelu i nabídky</summary>
+    </key>
+  </schema>
+</schemalist>

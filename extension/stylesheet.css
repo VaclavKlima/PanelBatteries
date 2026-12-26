@@ -1,0 +1,24 @@
+.kolega-devices { spacing: 13px; }
+.kolega-device { spacing: 4px; }
+.kolega-device .kolega-panel-icon { icon-size: 16px; }
+.kolega-device .kolega-bolt { icon-size: 13px; color: #8ff0a4; }
+.kolega-device.low { color: #ffbe6f; }
+.kolega-device.critical { color: #ff918b; }
+.kolega-device.unknown { color: rgba(255,255,255,0.64); }
+
+.kolega-row { spacing: 12px; padding-top: 10px; padding-bottom: 10px; }
+.kolega-row .kolega-device-icon { icon-size: 24px; }
+.kolega-details { spacing: 5px; min-width: 244px; }
+.kolega-heading { spacing: 18px; font-weight: bold; }
+.kolega-caption { font-size: 0.88em; }
+.kolega-level {
+    height: 5px;
+    -barlevel-height: 5px;
+    -barlevel-active-background-color: -st-accent-color;
+    -barlevel-background-color: rgba(128,128,128,0.25);
+    -barlevel-overdrive-color: -st-accent-color;
+    -barlevel-overdrive-separator-width: 0;
+}
+.kolega-level.charging { -barlevel-active-background-color: #33b76a; }
+.kolega-level.low { -barlevel-active-background-color: #e89a28; }
+.kolega-level.critical { -barlevel-active-background-color: #e64b45; }

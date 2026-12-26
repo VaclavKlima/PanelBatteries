@@ -1,0 +1,1 @@
+SUBSYSTEM=="hidraw", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="1038", ENV{ID_MODEL_ID}=="2232", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess"
