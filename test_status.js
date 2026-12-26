@@ -17,7 +17,14 @@ check(online(10).tone, 'critical');
 check(online(20).tone, 'low');
 check(online(21).tone, 'normal');
 check(charging(9).tone, 'charging');
-check(online(100).caption, 'Plně nabito');
+check(online(100).caption, 'Fully charged');
+check(online(53).caption, 'On battery');
+check(charging(70).caption, 'Charging');
+check(describe({state: 'loading'}).caption, 'Checking battery…');
+check(describe({state: 'unplugged'}).caption, 'USB receiver not connected');
+check(describe({state: 'offline'}).caption, 'Disconnected');
+check(describe({state: 'denied'}).caption, 'USB receiver access denied');
+check(describe({state: 'unavailable'}).caption, 'Battery level unavailable');
 
 const mouse = info => shouldNotify('mouse', info, true);
 check(shouldNotify('mouse', online(20), false), false);

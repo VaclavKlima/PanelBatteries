@@ -1,6 +1,6 @@
 # Panel Batteries
 
-[Česky](README.cs.md) · [Download for GNOME 51](https://github.com/VaclavKlima/PanelBatteries/releases/latest/download/panel-batteries.shell-extension.zip) · [Add a device](docs/adding-a-device.md)
+[Download for GNOME 51](https://github.com/VaclavKlima/PanelBatteries/releases/latest/download/panel-batteries.shell-extension.zip) · [Add a device](docs/adding-a-device.md)
 
 See the battery levels of a **Logitech G502 LIGHTSPEED** and a **SteelSeries Arctis Nova 5** in the GNOME top bar. Click either percentage for charging status, low-battery alerts and device selection.
 
@@ -8,13 +8,13 @@ See the battery levels of a **Logitech G502 LIGHTSPEED** and a **SteelSeries Arc
 
 ## Choose what you see
 
-Open **Zobrazená zařízení** (Visible devices) and switch off any device you don't use. Your selection persists across logins. Hidden devices disappear from the top bar and battery list, receive no battery queries and produce no alerts. Hide both and a small battery icon remains so you can turn them back on.
+Open **Visible devices** and switch off any device you don't use. Your selection persists across logins. Hidden devices disappear from the top bar and battery list, receive no battery queries and produce no alerts. Hide both and a small battery icon remains so you can turn them back on.
 
 ![Device switches with only the mouse enabled](docs/mouse-only.png)
 
-The interface is in Czech. The extension refreshes every 30 seconds and when you open the menu. A green bolt means charging. A dash means no reading is available.
+The extension refreshes every 30 seconds and when you open the menu. A green bolt means charging. A dash means no reading is available.
 
-**Upozornit při 20 %** enables one notification per device when a reading reaches 20% or less on battery. Charging or reaching 25% resets the alert. The percentage turns red at 10%.
+**Notify at 20%** enables one notification per device when a reading reaches 20% or less on battery. Charging or reaching 25% resets the alert. The percentage turns red at 10%.
 
 ## Install
 
@@ -32,7 +32,7 @@ Tested on Bazzite with GNOME Shell 51.2, Wayland and Linux x86-64. The reader us
    gnome-extensions enable panel-batteries@kolega
    ```
 
-3. Open **Zobrazená zařízení** and choose your devices. For a mouse-only setup, turn off the headset and skip the USB step below.
+3. Open **Visible devices** and choose your devices. For a mouse-only setup, turn off the headset and skip the USB step below.
 
 To update an existing installation, use `gnome-extensions install --force ./panel-batteries.shell-extension.zip` and start a new desktop session.
 
@@ -40,7 +40,7 @@ To update an existing installation, use `gnome-extensions install --force ./pane
 
 The mouse uses the kernel's HID++ battery data. The headset needs its wireless USB receiver (`1038:2232`, interface `03`). A charging cable alone won't provide this reading.
 
-If the menu says **Chybí přístup k USB přijímači**, review the [included udev rule](69-kolega-arctis-nova5.rules). It grants the active local user read and write access to this receiver's control interface. The reader sends only a status query. On a system using systemd and udev, install the rule once and reconnect the receiver.
+If the menu says **USB receiver access denied**, review the [included udev rule](69-kolega-arctis-nova5.rules). It grants the active local user read and write access to this receiver's control interface. The reader sends only a status query. On a system using systemd and udev, install the rule once and reconnect the receiver.
 
 ```sh
 ext="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/panel-batteries@kolega"
@@ -50,8 +50,8 @@ sudo udevadm control --reload
 
 ### Troubleshooting and removal
 
-- **Odpojeno** means the device is offline. For the headset, check that it is powered on and connected to its USB receiver.
-- **USB přijímač není připojen** means the supported receiver was not found. Check the ID with `lsusb -d 1038:2232`.
+- **Disconnected** means the device is offline. For the headset, check that it is powered on and connected to its USB receiver.
+- **USB receiver not connected** means the supported receiver was not found. Check the ID with `lsusb -d 1038:2232`.
 - Check extension state with `gnome-extensions info panel-batteries@kolega`. To inspect one reading, run `/usr/bin/python3 -IS "$ext/battery.py" mouse` or replace `mouse` with `headset`. Set `ext` as shown above first.
 - Remove the extension with `gnome-extensions uninstall panel-batteries@kolega`. If you installed the optional rule and no longer need it, remove only `/etc/udev/rules.d/69-kolega-arctis-nova5.rules`, reload the rules and reconnect the receiver.
 

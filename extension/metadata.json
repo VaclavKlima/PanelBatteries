@@ -1,10 +1,10 @@
 {
     "uuid": "panel-batteries@kolega",
-    "name": "Baterie myši a sluchátek",
-    "description": "Logitech G502 LIGHTSPEED a SteelSeries Arctis Nova 5 v horním panelu.",
+    "name": "Panel Batteries",
+    "description": "Show battery levels for the Logitech G502 LIGHTSPEED and SteelSeries Arctis Nova 5 in the top bar.",
     "shell-version": ["51"],
     "session-modes": ["user"],
     "settings-schema": "org.gnome.shell.extensions.kolega-panel-batteries",
     "url": "https://github.com/VaclavKlima/PanelBatteries",
-    "version": 2
+    "version": 3
 }

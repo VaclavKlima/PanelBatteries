@@ -72,7 +72,7 @@ class DeviceRow {
 export default class PanelBatteries extends Extension {
     enable() {
         this._settings = this.getSettings();
-        this._button = new PanelMenu.Button(0.5, 'Baterie myši a sluchátek');
+        this._button = new PanelMenu.Button(0.5, 'Panel Batteries');
         const box = new St.BoxLayout({style_class: 'kolega-devices'});
         this._button.add_child(box);
         const menu = this._button.menu;
@@ -85,11 +85,11 @@ export default class PanelBatteries extends Extension {
         this._separator = new PopupMenu.PopupSeparatorMenuItem();
         menu.addMenuItem(this._separator);
         this._alerts = new PopupMenu.PopupSwitchMenuItem(
-            'Upozornit při 20 %', this._settings.get_boolean(ALERTS));
+            'Notify at 20%', this._settings.get_boolean(ALERTS));
         this._alerts.connect('toggled', (_item, enabled) => this._settings.set_boolean(ALERTS, enabled));
         menu.addMenuItem(this._alerts);
 
-        const devices = new PopupMenu.PopupSubMenuMenuItem('Zobrazená zařízení', false);
+        const devices = new PopupMenu.PopupSubMenuMenuItem('Visible devices', false);
         for (const row of this._rows) {
             const {key, name} = row.device;
             row.toggle = new PopupMenu.PopupSwitchMenuItem(name, true);
@@ -138,7 +138,7 @@ export default class PanelBatteries extends Extension {
         this._emptyIcon.visible = empty;
         this._separator.visible = !empty;
         this._alerts.visible = !empty;
-        this._button.accessible_name = empty ? 'Vybrat zařízení'
+        this._button.accessible_name = empty ? 'Choose devices'
             : this._visibleRows.map(row => row.device.name).join(', ');
         this._refresh();
     }
@@ -183,7 +183,7 @@ export default class PanelBatteries extends Extension {
             row.render(info);
             summary.push(`${name} ${info.text}, ${info.caption}`);
             if (shouldNotify(key, info, alerts))
-                Main.notify(`${name} · Slabá baterie`, `Zbývá ${info.text} baterie.`);
+                Main.notify(`${name} · Low battery`, `${info.text} remaining.`);
         }
         this._button.accessible_name = summary.join('. ');
     }

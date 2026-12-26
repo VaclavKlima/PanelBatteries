@@ -1,11 +1,11 @@
 const CAPTIONS = {
-    loading: 'Zjišťuji stav…',
-    charging: 'Nabíjí se',
-    online: 'Na baterii',
-    offline: 'Odpojeno',
-    unplugged: 'USB přijímač není připojen',
-    denied: 'Chybí přístup k USB přijímači',
-    unavailable: 'Stav baterie není dostupný',
+    loading: 'Checking battery…',
+    charging: 'Charging',
+    online: 'On battery',
+    offline: 'Disconnected',
+    unplugged: 'USB receiver not connected',
+    denied: 'USB receiver access denied',
+    unavailable: 'Battery level unavailable',
 };
 
 export function describe(sample) {
@@ -30,7 +30,7 @@ export function describe(sample) {
 
     return {
         text: `${percent} %`, level: percent / 100, tone,
-        caption: percent === 100 ? 'Plně nabito' : CAPTIONS[state],
+        caption: percent === 100 ? 'Fully charged' : CAPTIONS[state],
     };
 }
 
